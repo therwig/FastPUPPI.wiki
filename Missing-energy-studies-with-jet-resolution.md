@@ -1,7 +1,15 @@
 ## Setup
 
 Setup in the usual way, described in the readme page and run commands from `NtupleProducer/python`.
-
+If the jet resolutions are not yet merged into the main FastPuppi branch (they are NOT as of 4/27/21), replace the line
+```
+git clone git@github.com:p2l1pfp/FastPUPPI.git -b 11_1_X
+```
+with 
+```
+git clone git@github.com: therwig/FastPUPPI.git -b invisibleZ
+```
+instead.
 
 ### Jet/met/ht files
 

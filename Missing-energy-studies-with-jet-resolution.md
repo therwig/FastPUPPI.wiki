@@ -36,10 +36,31 @@ Along with the plots, the resolutions are written to a single file `resolutions/
 
 ## Performance studies
 
-All studies can be run with via `scripts/jetHtSuite.py`. For example, plot a few variables:
+All studies can be run with via `scripts/jetHtSuite.py`. For example, produce plots for a few variables:
 ```
 for var in met mht mhtsig mhtsig-mht100; do
 python scripts/jetHtSuite.py perfNano_TTbar_PU200.root perfNano_SingleNeutrino_PU200.root --jecs jecs_TTbar_PU200.210331.root -w my_cfg plot_output/$var -v $var --jer resolutions/TTbar_PU200/resolutions.root
 done
 ```
 
+It can also be very useful to run scans, e.g., of various cuts and thresholds.  For example, to vary the size of the jet resolution correction for MHT re-calculation one can do
+```
+for var in mhtcorr0 mhtcorr0.5 mhtcorr1 mhtcorr1.5 mhtcorr2 mhtcorr2.5; do
+python scripts/jetHtSuite.py perfNano_TTbar_PU200.root perfNano_SingleNeutrino_PU200.root \
+    --jecs jecs_TTbar_PU200.210331.root --jer resolutions/TTbar_PU200/resolutions.root \
+    -w my_cfg myOutputDir/$var -v $var -e 5.0 -p 30
+done
+```
+
+And then combine the curves into a single plot, collecting the input files like this:
+```
+rocFList=""
+iso20FList=""
+for var in mhtcorr0 mhtcorr0.5 mhtcorr1 mhtcorr1.5 mhtcorr2 mhtcorr2.5; do
+ rocFList=$rocFList" ${var}=myOutputDir/${var}/${var}roc-myCfg_eta5.0_pt30_gen150.root"
+ iso20FList=$iso20FList" ${var}=myOutputDir/${var}/${var}isorate-myCfg_eta5.0_pt30_20kHz.root"
+done
+
+python scripts/stackPlotsFromFiles.py myOutputDir/isorate20 L1Puppi_eff $iso20FList --suffix png,pdf
+python scripts/stackPlotsFromFiles.py myOutputDir/roc Graph --logy --legend TL $rocFList --suffix png,pdf
+```

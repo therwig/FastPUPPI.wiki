@@ -72,3 +72,22 @@ done
 python scripts/stackPlotsFromFiles.py myOutputDir/isorate20 L1Puppi_eff $iso20FList --suffix png,pdf
 python scripts/stackPlotsFromFiles.py myOutputDir/roc Graph --logy --legend TL $rocFList --suffix png,pdf
 ```
+
+
+
+
+
+
+## Description of some variables to plot
+
+You can run the `jetHtSuite.py` to make plots for any of these variables:
+- mht: "Missing HT", which is the negative vector sum of momenta of Puppi jets.
+- mhtsig: "Missing HT significance", which is the uncertainty on MHT divided by MHT.
+- mhtEvtCorr
+- mhtcorr
+- mhttoy
+- mhtsig-mht100: "Missing HT significance" with a cut that requires MHT is large (e.g. MHT > 100 GeV here)
+- mht-mhtsig5:  "Missing HT" with an additional cut on MHT significance (e.g. MHT significance > 5 here)
+
+These are all different ways of studying missing energy triggers.
+
